@@ -260,9 +260,9 @@ sudo journalctl -u incremental-serve.service -f
 
 - **上传链路**：Suunto 上传走官方 FIT 导入接口（`intl` / `cn` 分集群），鉴权方式待生产验证；COROS 上传依赖私有 OSS 通道，接口可能变更。
 - **接口口径坑**（开发时注意）：
-  - `getActivitiesByPage` 的 `end_date` 有 off-by-one，需传 `YYYY-MM-DD 23:59:59`。
-  - `getRunningTotal` 仅认 `master` 账号，无 master 时静默返回 0。
-  - 跑步类型口径：`indoor_running` 不在 `ACTIVITY_CONFIG` 中，过滤会少算。
+  - `getActivitiesByPage` 的 `end_date` 已自动补 ` 23:59:59`（纯日期传入不再漏当天活动）；带时间的完整字符串原样使用。
+  - `getRunningTotal` 无 master 账号时返回 `data.no_master: true`，前端据此提示「未设置主账号」而非展示假 0。
+  - 跑步类型口径：`indoor_running` 已在 `ACTIVITY_CONFIG`（key `101`）与 `getRunningTotal.running_types` 中，与 `treadmill_running` 同 key 双 name。
 - **用户隔离**：所有 `/api/v1/*` 端点通过 `get_current_user` 取用户，**禁止**硬编码 `get_user_by_username(db,"inrenping")`；读接口允许未登录回退到默认账号（`get_current_user_optional`），**写接口一律强制登录**。
 - 调度器为进程内 APScheduler，单实例部署；多实例需注意重复触发。
 
