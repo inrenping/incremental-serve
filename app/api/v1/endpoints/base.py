@@ -1003,6 +1003,8 @@ def get_running_total(
             "data": {
                 "monthly_total": 0,
                 "yearly_total": 0,
+                # 明确告知前端：不是数据为 0，而是没设主账号，前端应提示而非展示假 0
+                "no_master": True,
             },
         }
 
