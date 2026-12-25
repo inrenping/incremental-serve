@@ -9,19 +9,20 @@ This document describes how to interact with and use this project effectively.
 
 ### Key Features
 
-- Multi-platform fitness data integration (Garmin, Coros, Google)
-- User authentication and social login
-- Activity tracking and heart rate monitoring
+- Multi-platform fitness data integration (Garmin CN/Global, COROS, Suunto)
+- User authentication via Clerk (JWKS + HS256 fallback)
+- Activity tracking, heart rate monitoring, sleep analysis
 - Task management and async processing
-- OSS file storage support (Aliyun OSS, AWS S3)
+- OSS file storage support (Supabase Storage, Aliyun OSS, AWS S3)
+- OAuth 2.1 authorization server for AI clients (GPT Actions / MCP)
 
 ### Tech Stack
 
 - **Framework**: FastAPI
 - **Database**: PostgreSQL (SQLAlchemy ORM)
-- **Task Queue**: Async task processing
-- **Auth**: JWT + OAuth2
-- **Storage**: Aliyun OSS / AWS S3
+- **Task Queue**: APScheduler (in-process, lifespan-managed)
+- **Auth**: Clerk JWKS verification + HS256 fallback JWT
+- **Storage**: Supabase Storage / Aliyun OSS / AWS S3
 - **Email**: Resend
 
 ## Project Structure
@@ -29,8 +30,9 @@ This document describes how to interact with and use this project effectively.
 ```
 incremental-serve/
 ├── app/
-│   ├── api/v1/endpoints/      # API route handlers
-│   ├── core/                  # Core configurations &amp; security
+│   ├── api/v1/endpoints/      # API route handlers (auth/user/garmin/coros/suunto/base/
+│   │                          #   main/task/google/supabase/oauth/webhook…)
+│   ├── core/                  # Core configurations & security (Clerk + JWT)
 │   ├── db/                    # Database session management
 │   ├── models/                # SQLAlchemy models
 │   ├── services/              # Business logic layer
@@ -85,7 +87,7 @@ Pull requests trigger AI review when commented with: `/gemini-review`
 - `/api/v1/user` - User management
 - `/api/v1/garmin` - Garmin integration
 - `/api/v1/coros` - Coros integration
-- `/api/v1/google` - Google integration
+- `/api/v1/google` - Google Calendar sync
 - `/api/v1/task` - Task management
 
 ### Services
