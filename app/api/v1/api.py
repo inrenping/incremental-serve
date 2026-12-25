@@ -12,7 +12,6 @@ from app.api.v1.endpoints import (
     main,
     supabase,
     webhook,
-    demo,
 )
 
 api_router = APIRouter()
@@ -40,5 +39,3 @@ api_router.include_router(google.router, prefix="/google", tags=["Google"])
 api_router.include_router(supabase.router, prefix="/supabase", tags=["Supabase"])
 
 api_router.include_router(webhook.router, prefix="/webhook", tags=["Webhook"])
-
-api_router.include_router(demo.router, prefix="/demo", tags=["Demo"])
